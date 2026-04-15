@@ -20,11 +20,19 @@ const changeBgImg = (bgImgUrl, title) => {
     });
 };
 
-const toggleVideo = () => {
-
+const toggleVideo = (videoUrl) => {
     const trailer = document.querySelector('.trailer');
     const video = document.querySelector('video');
 
-    video.pause();
+    if (videoUrl) {
+        // Se tem URL, troca o vídeo e dá play
+        video.src = videoUrl;
+        video.play();
+    } else {
+        // Se não tem URL (clique no X), pausa e reseta
+        video.pause();
+        video.currentTime = 0;
+    }
+
     trailer.classList.toggle('active');
 };
